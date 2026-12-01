@@ -17,6 +17,7 @@
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="preload" as="font" type="font/woff2" href="fonts/barlow-condensed-latin-700.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="fonts/barlow-latin-400.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/barlow-condensed-pl-700.woff2" crossorigin>
 <style>
 @font-face{font-family:BC;src:url(fonts/barlow-condensed-latin-700.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0000-00FF,U+2013-2014,U+2018-201E,U+2022,U+2026,U+20AC}
 @font-face{font-family:BC;src:url(fonts/barlow-condensed-pl-700.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0100-024F}
@@ -303,6 +304,7 @@ form .btn{margin-top:18px;width:100%}
 #lb .n{right:12px;top:50%;transform:translateY(-50%)}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 
+main>section+section{content-visibility:auto;contain-intrinsic-size:auto 1000px}
 /* podstrony */
 .ph{background:var(--navy2);color:#fff;padding:clamp(34px,4vw,64px) 0 clamp(40px,4.5vw,72px)}
 .ph-g{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(28px,4vw,80px);align-items:center}
@@ -418,6 +420,6 @@ table.cn td b{font:700 1.25rem/1 BC,"BC fb",Arial,sans-serif;color:var(--red)}
 </footer>
 <div class="mob" id="mob"><a href="tel:+48875662704"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6.5 3.5 9.5 3l1.6 4.4-2.2 1.5a11 11 0 0 0 6.2 6.2l1.5-2.2 4.4 1.6-.5 3c-.2 1-1 1.5-2 1.5A16 16 0 0 1 5 5.5c0-1 .5-1.8 1.5-2Z"/></svg>Zadzwoń</a><a href="kontakt.html">Zapytaj o wyjazd</a></div>
 <div id="lb" role="dialog" aria-modal="true" aria-label="Powiększone zdjęcie"><button class="x" type="button" aria-label="Zamknij">×</button><button class="p" type="button" aria-label="Poprzednie zdjęcie">‹</button><figure><img alt=""><p></p></figure><button class="n" type="button" aria-label="Następne zdjęcie">›</button></div>
-<script src="app.js?v=2" defer></script>
+<script src="app.js?v=3" defer></script>
 </body>
 </html>
