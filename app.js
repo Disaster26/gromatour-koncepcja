@@ -12,9 +12,10 @@
     links.forEach(function(l){var t=document.querySelector(l.getAttribute('href'));if(t)io.observe(t)});
     var st=document.getElementById('start');if(st)io.observe(st);
     var mob=document.getElementById('mob');
-    if(mob)new IntersectionObserver(function(es){mob.classList.toggle('widac',!es[0].isIntersecting&&es[0].boundingClientRect.top<0)},{threshold:0}).observe(document.querySelector('.hero .btn'));
+    var cta=document.querySelector('.hero .btn, .ph .btn, .ph h1');
+    if(mob&&cta)new IntersectionObserver(function(es){mob.classList.toggle('widac',!es[0].isIntersecting&&es[0].boundingClientRect.top<0)},{threshold:0}).observe(cta);
     var m=document.getElementById('mapa');
-    if(m){var mo=new IntersectionObserver(function(es){if(es[0].isIntersecting){var f=document.createElement('iframe');f.src=m.dataset.src;f.title=m.dataset.t||'Mapa';f.loading='lazy';f.referrerPolicy='no-referrer-when-downgrade';m.appendChild(f);mo.disconnect()}},{rootMargin:'300px'});mo.observe(m)}
+    if(m&&m.dataset.src){var mo=new IntersectionObserver(function(es){if(es[0].isIntersecting){var f=document.createElement('iframe');f.src=m.dataset.src;f.title=m.dataset.t||'Mapa';f.loading='lazy';f.referrerPolicy='no-referrer-when-downgrade';m.appendChild(f);mo.disconnect()}},{rootMargin:'300px'});mo.observe(m)}
   }
 
   document.querySelectorAll('[data-tor]').forEach(function(tor){
@@ -55,5 +56,6 @@
 
   var sel=document.getElementById('f-wyj');
   document.querySelectorAll('[data-wyjazd]').forEach(function(a){a.addEventListener('click',function(){if(!sel)return;var v=a.dataset.wyjazd;[].forEach.call(sel.options,function(o){if(o.text===v)sel.value=o.value})})});
+  if(sel){var q=(location.search.match(/[?&]wyjazd=([^&]+)/)||[])[1];if(q){q=decodeURIComponent(q);[].forEach.call(sel.options,function(o){if(o.value===q)sel.value=q})}}
   var r=document.getElementById('rok');if(r)r.textContent=new Date().getFullYear();
 })();

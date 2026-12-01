@@ -1,3 +1,8 @@
 src.html
 *.part
 build.py
+src/
+build_strony.py
+dane_oferty.py
+_przekierowania_301.txt
+__pycache__/
